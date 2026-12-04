@@ -9,35 +9,73 @@
             @csrf
             <!-- Name -->
             <flux:input
-                name="name"
-                :label="__('Name')"
-                :value="old('name')"
+                name="firstname"
+                label="Имя"
+                :value="old('firstname')"
                 type="text"
                 required
                 autofocus
-                autocomplete="name"
-                :placeholder="__('Full name')"
+                autocomplete="given-name"
+            />
+
+            <flux:input
+                name="lastname"
+                label="Фамилия"
+                :value="old('lastname')"
+                type="text"
+                required
+                autofocus
+                autocomplete="family-name"
+            />
+
+            <flux:input
+                name="middlename"
+                label="Отчество"
+                :value="old('middlename')"
+                type="text"
+                autofocus
+                autocomplete="additional-name"
+            />
+
+            <flux:input
+                name="tel"
+                label="Телефон"
+                :value="old('tel')"
+                type="text"
+                autofocus
+                required
+                autocomplete="tel"
+            />
+
+
+            <flux:input
+                name="login"
+                label="Логин"
+                :value="old('login')"
+                type="text"
+                autofocus
+                required
+                autocomplete="username"
             />
 
             <!-- Email Address -->
             <flux:input
                 name="email"
-                :label="__('Email address')"
+                :label="__('Адрес электронной почты')"
                 :value="old('email')"
                 type="email"
                 required
+                autofocus
                 autocomplete="email"
-                placeholder="email@example.com"
             />
 
             <!-- Password -->
             <flux:input
                 name="password"
-                :label="__('Password')"
+                :label="__('Пароль')"
                 type="password"
                 required
                 autocomplete="new-password"
-                :placeholder="__('Password')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
@@ -45,18 +83,17 @@
             <!-- Confirm Password -->
             <flux:input
                 name="password_confirmation"
-                :label="__('Confirm password')"
+                :label="__('Повторите пароль')"
                 type="password"
                 required
                 autocomplete="new-password"
-                :placeholder="__('Confirm password')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
 
             <div class="flex items-center justify-end">
                 <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
-                    {{ __('Create account') }}
+                    {{ __('Зарегистрироваться') }}
                 </flux:button>
             </div>
         </form>
