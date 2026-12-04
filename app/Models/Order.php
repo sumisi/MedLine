@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['lastname', 'firstname', 'middlename', 'tel', 'email', 'login', 'password'])]
+#[Fillable([
+    'specialization', 'doctor', 'date', 'time', 'reason', 'payment', 'status_id',])]
+
 
 class Order extends Model
 {
